@@ -2,11 +2,21 @@
 
 State-of-the-art agentic memory for OpenClaw powered by [Hydra DB](https://hydradb.com). Automatically captures conversations, recalls relevant context with knowledge-graph connections, and injects them before every AI turn.
 
-## Install
+> [!IMPORTANT]
+> **Use [hydradb-openclaw-plugin](https://github.com/hydra-db/hydradb-openclaw-plugin) instead.** This repository and the npm package `@hydradb/openclaw` are no longer maintained. `openclaw plugins install @hydradb/openclaw` fails today: npm has only 0.0.1, which ships TypeScript with no compiled build. The maintained plugin is the one that [docs.hydradb.com/plugins/openclaw](https://docs.hydradb.com/plugins/openclaw) describes.
+
+## Install (maintained plugin)
+
+Requires OpenClaw 2026.6.0 or later (`openclaw --version`).
 
 ```bash
-openclaw plugins install @hydradb/openclaw
+git clone https://github.com/hydra-db/hydradb-openclaw-plugin.git
+openclaw plugins install ./hydradb-openclaw-plugin
 ```
+
+When you run the install from a script or CI (no terminal), add
+`--force --accept-capabilities`: without a terminal, OpenClaw cannot ask for
+confirmation and stops.
 
 Restart OpenClaw after installing.
 
