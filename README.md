@@ -23,9 +23,10 @@ git clone https://github.com/hydra-db/hydradb-openclaw-plugin.git
 openclaw plugins install ./hydradb-openclaw-plugin
 ```
 
-When you run the install from a script or CI (no terminal), add
-`--force --accept-capabilities`: without a terminal, OpenClaw cannot ask for
-confirmation and stops.
+When you run the install from a script or CI (no terminal), add `--force`:
+without a terminal, OpenClaw cannot ask for confirmation and stops. Also add
+`--accept-capabilities` when `openclaw plugins install --help` lists it
+(2026.12.1 does; 2026.6.35 rejects it).
 
 Then follow the configuration steps in the
 [hydradb-openclaw-plugin README](https://github.com/hydra-db/hydradb-openclaw-plugin#install).
