@@ -3,11 +3,20 @@
 State-of-the-art agentic memory for OpenClaw powered by [Hydra DB](https://hydradb.com). Automatically captures conversations, recalls relevant context with knowledge-graph connections, and injects them before every AI turn.
 
 > [!IMPORTANT]
-> **Use [hydradb-openclaw-plugin](https://github.com/hydra-db/hydradb-openclaw-plugin) instead.** This repository and the npm package `@hydradb/openclaw` are no longer maintained. `openclaw plugins install @hydradb/openclaw` fails today: npm has only 0.0.1, which ships TypeScript with no compiled build. The maintained plugin is the one that [docs.hydradb.com/plugins/openclaw](https://docs.hydradb.com/plugins/openclaw) describes.
+> **This repository is retired. Use [hydradb-openclaw-plugin](https://github.com/hydra-db/hydradb-openclaw-plugin) instead.** The maintained plugin takes over the npm name `@hydradb/openclaw`, from version 0.1.0. Version 0.0.1 on npm came from this repository: it ships TypeScript with no compiled build, so it does not install. The maintained plugin is the one that [docs.hydradb.com/plugins/openclaw](https://docs.hydradb.com/plugins/openclaw) describes.
 
 ## Install (maintained plugin)
 
 Requires OpenClaw 2026.6.0 or later (`openclaw --version`).
+
+```bash
+openclaw plugins install npm:@hydradb/openclaw
+```
+
+Keep the `npm:` prefix: recent OpenClaw versions look up a name with no prefix
+only on ClawHub, where this plugin is not listed. Check that npm has 0.1.0 or
+later with `npm view @hydradb/openclaw version`. If it shows `0.0.1`, the
+maintained plugin is not published yet, so install it from a checkout:
 
 ```bash
 git clone https://github.com/hydra-db/hydradb-openclaw-plugin.git
@@ -18,13 +27,13 @@ When you run the install from a script or CI (no terminal), add
 `--force --accept-capabilities`: without a terminal, OpenClaw cannot ask for
 confirmation and stops.
 
-Restart OpenClaw after installing.
+Then follow the configuration steps in the
+[hydradb-openclaw-plugin README](https://github.com/hydra-db/hydradb-openclaw-plugin#install).
+If you installed 0.0.1 from this repository before, do the
+[upgrade steps](https://github.com/hydra-db/hydradb-openclaw-plugin#upgrade-from-hydradbopenclaw-001)
+first: its plugin id `openclaw` is now reserved by OpenClaw core.
 
-If you run OpenClaw via the local gateway, restart it too:
-
-```bash
-openclaw gateway restart
-```
+The rest of this README describes the retired plugin.
 
 ## Get Your Credentials
 1. Get your Hydra API Key from [Hydra DB](https://app.hydradb.com)
